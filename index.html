@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- عنوان الصفحة في المتصفح -->
+    <title>دعوة خطوبة | محمد &amp; سارة</title>
+
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- تحميل خطوط عربية فاخرة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- مكتبة أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- مكتبة Tone.js لتوليد نغمة ترحيبية هادئة بدون روابط صوتية خارجية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FDFBF7',
+                        cream: '#F5EFE6',
+                        gold: {
+                            light: '#E5D3B3',
+                            DEFAULT: '#C5A059',
+                            dark: '#9E7B3B',
+                        },
+                        charcoal: '#2C2825',
+                        muted: '#6E665E'
+                    },
+                    fontFamily: {
+                        amiri: ['Amiri', 'serif'],
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            color: #2C2825;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* تأثير الخلفية المزخرفة الناعمة */
+        .bg-pattern {
+            background-image: radial-gradient(#C5A059 0.5px, transparent 0.5px);
+            background-size: 28px 28px;
+            background-color: #FDFBF7;
+        }
+
+        /* حركة فتح الظرف / الستارة */
+        .envelope-overlay {
+            transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1), opacity 1s ease;
+        }
+        .envelope-overlay.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* تأثير ظهور العناصر عند التمرير أو الفتح */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.9s ease, transform 0.9s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* تأثير لمعان خفيف للزر الذهبي */
+        .btn-gold {
+            background: linear-gradient(135deg, #C5A059 0%, #DFC384 50%, #9E7B3B 100%);
+            background-size: 200% auto;
+            transition: all 0.4s ease;
+        }
+        .btn-gold:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(197, 160, 89, 0.45);
+        }
+
+        /* إطار ذهبي مزدوج أنيق */
+        .royal-border {
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            box-shadow: inset 0 0 0 6px #FDFBF7, inset 0 0 0 7px rgba(197, 160, 89, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-pattern antialiased">
+
+    <!-- ==========================================
+         مشغل الأغنية الخلفية (Perfect)
+         ملاحظة: ضع ملف الأغنية (Perfect.m4a) في نفس المجلد بجوار index.html
+         لكي تعمل الأغنية تلقائياً عند فتح الدعوة.
+    =========================================== -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="Perfect.m4a" type="audio/mp4">
+        <source src="perfect.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- ==========================================
+         شاشة الافتتاحية (الظرف / الستارة)
+    =========================================== -->
+    <div id="envelopeOverlay" class="envelope-overlay fixed inset-0 z-50 flex items-center justify-center bg-[#F5EFE6] p-4">
+        <div class="royal-border relative w-full max-w-md rounded-2xl bg-ivory p-8 text-center shadow-2xl">
+            <!-- زخرفة زاوية علوية -->
+            <svg class="mx-auto mb-3 h-10 w-24 text-gold" viewBox="0 0 120 40" fill="none" stroke="currentColor">
+                <path d="M10 20 Q60 0 110 20 Q60 40 10 20 Z" stroke-width="1" opacity="0.5"/>
+                <circle cx="60" cy="20" r="4" fill="currentColor"/>
+                <path d="M35 20 H50 M70 20 H85" stroke-width="1.2"/>
+            </svg>
+
+            <!-- الصورة في واجهة الدعوة (من بره) -->
+            <div class="mx-auto mb-4 h-36 w-36 overflow-hidden rounded-full border-4 border-gold/60 bg-cream shadow-lg ring-4 ring-gold/15 sm:h-40 sm:w-40">
+                <img src="WhatsApp Image 2026-12-18 at 11.08.42 AM..jpeg"
+                     alt="صورة الدعوة"
+                     onerror="this.src='https://placehold.co/320x320/F5EFE6/9E7B3B?text=محمد+%26+سارة'"
+                     class="h-full w-full object-cover object-top">
+            </div>
+
+            <p class="mb-2 font-amiri text-lg text-gold-dark">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+
+            <!-- الأسماء في شاشة الفتح (قبل عبارة يتشرفان بدعوتكم) -->
+            <h2 class="mb-2 font-amiri text-4xl font-bold text-charcoal sm:text-5xl">
+                <span class="groom-text">محمد</span>
+                <span class="mx-2 text-2xl text-gold">&amp;</span>
+                <span class="bride-text">سارة</span>
+            </h2>
+
+            <p class="mb-6 text-sm text-muted">يتشرفان بدعوتكم لحضور حفل خطوبتهما</p>
+
+            <!-- زر فتح الدعوة -->
+            <button id="openInviteBtn" class="btn-gold inline-flex items-center justify-center gap-2 rounded-full px-8 py-3.5 text-base font-semibold text-white shadow-lg focus:outline-none">
+                <i data-lucide="mail-open" class="h-5 w-5"></i>
+                <span>افتح الدعوة</span>
+            </button>
+
+            <p class="mt-4 text-xs text-muted/80">اضغط لفتح البطاقة وتشغيل الأغنية</p>
+        </div>
+    </div>
+
+    <!-- زر عائم للتحكم في الصوت (في أعلى الصفحة لسهولة الوصول) -->
+    <button id="soundToggleBtn" title="تشغيل/كتم الصوت" class="fixed left-4 top-4 z-40 hidden items-center gap-2 rounded-full border border-gold/40 bg-ivory/90 px-4 py-2 text-xs font-semibold text-gold-dark shadow-lg backdrop-blur-sm transition hover:bg-gold hover:text-white">
+        <i id="soundIcon" data-lucide="volume-2" class="h-4 w-4"></i>
+        <span id="soundLabel">أغنية الخطوبة</span>
+    </button>
+
+    <!-- ==========================================
+         المحتوى الرئيسي للدعوة
+    =========================================== -->
+    <main id="mainContent" class="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-16">
+        
+        <!-- البطاقة الرئيسية -->
+        <div class="royal-border relative overflow-hidden rounded-3xl bg-ivory p-6 shadow-xl sm:p-12">
+
+            <!-- زخارف نباتية SVG في الزوايا العلوية -->
+            <svg class="pointer-events-none absolute right-2 top-2 h-24 w-24 text-gold/30 sm:h-32 sm:w-32" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                <path d="M95 5 C60 10, 20 35, 5 95" stroke-width="1.2"/>
+                <path d="M95 5 C70 25, 45 45, 30 70" stroke-width="0.8"/>
+                <circle cx="80" cy="20" r="3" fill="currentColor"/>
+                <circle cx="60" cy="35" r="2.5" fill="currentColor"/>
+                <circle cx="40" cy="50" r="2" fill="currentColor"/>
+            </svg>
+            <svg class="pointer-events-none absolute left-2 top-2 h-24 w-24 -scale-x-100 text-gold/30 sm:h-32 sm:w-32" viewBox="0 0 100 100" fill="none" stroke="currentColor">
+                <path d="M95 5 C60 10, 20 35, 5 95" stroke-width="1.2"/>
+                <path d="M95 5 C70 25, 45 45, 30 70" stroke-width="0.8"/>
+                <circle cx="80" cy="20" r="3" fill="currentColor"/>
+                <circle cx="60" cy="35" r="2.5" fill="currentColor"/>
+                <circle cx="40" cy="50" r="2" fill="currentColor"/>
+            </svg>
+
+            <!-- 1. قسم الهيرو والترحيب -->
+            <section class="fade-up relative z-10 py-6 text-center sm:py-10">
+                <div class="mx-auto mb-6 flex items-center justify-center gap-3 text-gold">
+                    <span class="h-px w-12 bg-gold/40 sm:w-20"></span>
+                    <i data-lucide="heart" class="h-5 w-5 fill-gold/20"></i>
+                    <span class="h-px w-12 bg-gold/40 sm:w-20"></span>
+                </div>
+
+                <!-- الصورة داخل الدعوة (من جوه) بإطار ذهبي فخم -->
+                <div class="mx-auto my-6 h-56 w-48 overflow-hidden rounded-t-full rounded-b-2xl border-4 border-gold/60 bg-cream p-1 shadow-xl ring-4 ring-gold/15 sm:h-72 sm:w-56">
+                    <img src="WhatsApp Image 2026-12-18 at 11.08.42 AM..jpeg"
+                         alt="صورة الخطيبين"
+                         onerror="this.src='https://placehold.co/400x500/F5EFE6/9E7B3B?text=محمد+%26+سارة'"
+                         class="h-full w-full rounded-t-full rounded-b-xl object-cover object-top">
+                </div>
+
+                <p class="mb-4 text-sm font-medium tracking-wide text-gold-dark sm:text-base">
+                    بكل الحب والسعادة، نتشرف بدعوتكم لمشاركتنا فرحة خطوبتنا
+                </p>
+
+                <!-- أسماء العروسين -->
+                <h1 class="my-6 font-amiri text-5xl font-bold text-charcoal sm:text-7xl">
+                    <span id="groomNameDisplay">محمد</span>
+                    <span class="mx-3 inline-block font-light text-gold">&amp;</span>
+                    <span id="brideNameDisplay">سارة</span>
+                </h1>
+
+                <p id="displayFullDateText" class="mt-4 inline-block rounded-full border border-gold/30 bg-cream/60 px-6 py-2 text-sm font-semibold text-gold-dark sm:text-base">
+                    الجمعة، 22 يناير 2027
+                </p>
+            </section>
+
+            <!-- فاصل أنيق -->
+            <div class="my-8 flex items-center justify-center gap-4">
+                <span class="h-px flex-1 bg-gradient-to-l from-gold/40 to-transparent"></span>
+                <svg class="h-6 w-6 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                </svg>
+                <span class="h-px flex-1 bg-gradient-to-r from-gold/40 to-transparent"></span>
+            </div>
+
+            <!-- 2. العد التنازلي -->
+            <section class="fade-up my-10 text-center">
+                <h2 class="mb-6 font-amiri text-2xl font-bold text-charcoal sm:text-3xl">يتبقى على يومنا المميز</h2>
+                
+                <div id="countdownGrid" class="mx-auto grid max-w-2xl grid-cols-4 gap-3 sm:gap-4">
+                    <div class="rounded-2xl border border-gold/30 bg-cream/50 p-4 shadow-sm sm:p-5">
+                        <div id="days" class="font-amiri text-3xl font-bold text-gold-dark sm:text-5xl">00</div>
+                        <div class="mt-1 text-xs text-muted sm:text-sm">يوم</div>
+                    </div>
+                    <div class="rounded-2xl border border-gold/30 bg-cream/50 p-4 shadow-sm sm:p-5">
+                        <div id="hours" class="font-amiri text-3xl font-bold text-gold-dark sm:text-5xl">00</div>
+                        <div class="mt-1 text-xs text-muted sm:text-sm">ساعة</div>
+                    </div>
+                    <div class="rounded-2xl border border-gold/30 bg-cream/50 p-4 shadow-sm sm:p-5">
+                        <div id="minutes" class="font-amiri text-3xl font-bold text-gold-dark sm:text-5xl">00</div>
+                        <div class="mt-1 text-xs text-muted sm:text-sm">دقيقة</div>
+                    </div>
+                    <div class="rounded-2xl border border-gold/30 bg-cream/50 p-4 shadow-sm sm:p-5">
+                        <div id="seconds" class="font-amiri text-3xl font-bold text-gold-dark sm:text-5xl">00</div>
+                        <div class="mt-1 text-xs text-muted sm:text-sm">ثانية</div>
+                    </div>
+                </div>
+                <p id="eventStartedMsg" class="mt-4 hidden font-amiri text-xl text-gold-dark">بدأت الفرحة! نسعد بحضوركم معنا الآن ✨</p>
+            </section>
+
+            <!-- 3. تفاصيل الحفل (التاريخ، الوقت، المكان) -->
+            <section class="fade-up my-12">
+                <h2 class="mb-8 text-center font-amiri text-2xl font-bold text-charcoal sm:text-3xl">تفاصيل حفل الخطوبة</h2>
+                
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-3 sm:gap-6">
+                    <!-- بطاقة التاريخ -->
+                    <div class="flex flex-col items-center rounded-2xl border border-gold/30 bg-cream/40 p-6 text-center transition hover:shadow-md">
+                        <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 text-gold-dark">
+                            <i data-lucide="calendar" class="h-6 w-6"></i>
+                        </div>
+                        <h3 class="mb-1 text-sm font-bold text-muted">التاريخ</h3>
+                        <p id="cardDate" class="font-amiri text-xl font-bold text-charcoal">22 يناير 2027</p>
+                        <p id="cardDay" class="mt-1 text-xs text-gold-dark">يوم الجمعة</p>
+                    </div>
+
+                    <!-- بطاقة الوقت -->
+                    <div class="flex flex-col items-center rounded-2xl border border-gold/30 bg-cream/40 p-6 text-center transition hover:shadow-md">
+                        <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 text-gold-dark">
+                            <i data-lucide="clock" class="h-6 w-6"></i>
+                        </div>
+                        <h3 class="mb-1 text-sm font-bold text-muted">الوقت</h3>
+                        <p id="cardTime" class="font-amiri text-xl font-bold text-charcoal">7:00 مساءً</p>
+                        <p class="mt-1 text-xs text-gold-dark">يسعدنا حضوركم مبكراً</p>
+                    </div>
+
+                    <!-- بطاقة القاعة والعنوان -->
+                    <div class="flex flex-col items-center rounded-2xl border border-gold/30 bg-cream/40 p-6 text-center transition hover:shadow-md">
+                        <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-gold/15 text-gold-dark">
+                            <i data-lucide="map-pin" class="h-6 w-6"></i>
+                        </div>
+                        <h3 class="mb-1 text-sm font-bold text-muted">المكان</h3>
+                        <p id="cardVenue" class="font-amiri text-xl font-bold text-charcoal">جراند حياة</p>
+                        <p id="cardAddress" class="mt-1 text-xs leading-relaxed text-gold-dark">المريوطية، طريق سقارة السياحي، بعد فندق كتاركت بـ 500 متر</p>
+                    </div>
+                </div>
+
+                <!-- أزرار الخريطة وإضافة للتقويم -->
+                <div class="mx-auto mt-8 flex max-w-md flex-col items-center justify-center gap-3">
+                    <a id="mapsLinkBtn" href="https://maps.google.com/?q=29.955158,31.178373" target="_blank" rel="noopener noreferrer" class="btn-gold inline-flex w-full items-center justify-center gap-2 rounded-full px-7 py-3 text-sm font-semibold text-white shadow-md">
+                        <i data-lucide="navigation" class="h-4 w-4"></i>
+                        <span>فتح الموقع على خرائط جوجل</span>
+                    </a>
+
+                    <button id="addToCalendarBtn" class="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold bg-ivory px-7 py-3 text-sm font-semibold text-gold-dark transition hover:bg-cream">
+                        <i data-lucide="calendar-plus" class="h-4 w-4"></i>
+                        <span>إضافة إلى التقويم</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- فاصل أنيق -->
+            <div class="my-10 flex items-center justify-center gap-4">
+                <span class="h-px flex-1 bg-gradient-to-l from-gold/40 to-transparent"></span>
+                <i data-lucide="sparkles" class="h-5 w-5 text-gold"></i>
+                <span class="h-px flex-1 bg-gradient-to-r from-gold/40 to-transparent"></span>
+            </div>
+
+            <!-- 4. نموذج إرسال تهنئة -->
+            <section class="fade-up my-10">
+                <div class="mx-auto max-w-xl">
+                    <div class="mb-6 text-center">
+                        <h2 class="font-amiri text-2xl font-bold text-charcoal sm:text-3xl">أرسل تهنئتك</h2>
+                        <p class="mt-2 text-sm text-muted">يسعدنا ترك رسالة تهنئة جميلة للخطيبين</p>
+                    </div>
+
+                    <form id="rsvpForm" class="space-y-4 rounded-2xl border border-gold/30 bg-cream/40 p-6 shadow-sm sm:p-8">
+                        <div>
+                            <label for="guestName" class="mb-1.5 block text-sm font-semibold text-charcoal">الاسم الكامل <span class="text-gold-dark">*</span></label>
+                            <input type="text" id="guestName" required placeholder="مثال: أحمد محمود" class="w-full rounded-xl border border-gold/30 bg-ivory px-4 py-3 text-sm text-charcoal outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20">
+                        </div>
+
+                        <div>
+                            <label for="guestWish" class="mb-1.5 block text-sm font-semibold text-charcoal">رسالة تهنئة أو ملاحظات</label>
+                            <textarea id="guestWish" rows="3" placeholder="اكتب دعوة أو تهنئة لطيفة للخطيبين..." class="w-full rounded-xl border border-gold/30 bg-ivory px-4 py-3 text-sm text-charcoal outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/20"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-gold flex w-full items-center justify-center gap-2 rounded-xl py-3.5 text-sm font-bold text-white shadow-md">
+                            <i data-lucide="send" class="h-4 w-4"></i>
+                            <span>إرسال التهنئة</span>
+                        </button>
+                    </form>
+
+                    <!-- رسالة نجاح بعد الإرسال -->
+                    <div id="rsvpSuccessMsg" class="mt-4 hidden rounded-xl border border-gold/40 bg-gold/10 p-4 text-center text-sm font-medium text-gold-dark">
+                        شكراً لك! تم استلام تهنئتك الجميلة بنجاح ❤️
+                    </div>
+                </div>
+            </section>
+
+            <!-- التذييل -->
+            <footer class="mt-12 border-t border-gold/20 pt-6 text-center">
+                <p class="font-amiri text-lg text-gold-dark">نتطلع لرؤيتكم ومشاركتنا هذه اللحظة السعيدة</p>
+                <p class="mt-2 text-xs text-muted">تم التصميم بحب ❤️ | <span id="footerNames">محمد &amp; سارة</span></p>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- ==========================================
+         إعدادات الدعوة السهلة (عدّل بياناتك هنا فقط!)
+    =========================================== -->
+    <script>
+        /*
+         * =====================================================
+         * 1. منطقة تعديل البيانات الأساسية لحفل الخطوبة
+         * عدّل اسم العريس أو أي تفاصيل هنا لتحديث الصفحة بالكامل
+         * =====================================================
+         */
+        const EVENT_CONFIG = {
+            groomName: "محمد",                         // اسم العريس (يمكنك تعديله هنا)
+            brideName: "سارة",                         // اسم العروسة
+            // تاريخ ووقت الحفل: الجمعة 22 يناير 2027 الساعة 7:00 مساءً
+            eventDateISO: "2027-01-22T19:00:00",
+            displayDay: "يوم الجمعة",                  // اليوم
+            displayDate: "22 يناير 2027",              // التاريخ للعرض
+            displayTime: "7:00 مساءً",                 // الوقت للعرض
+            venueName: "جراند حياة",                   // اسم القاعة
+            venueAddress: "المريوطية، طريق سقارة السياحي، بعد فندق كتاركت بـ 500 متر", // العنوان
+            // رابط الموقع على خرائط جوجل
+            googleMapsUrl: "https://maps.google.com/?q=29.955158,31.178373"
+        };
+
+        // تطبيق الإعدادات على عناصر الصفحة
+        document.getElementById('groomNameDisplay').textContent = EVENT_CONFIG.groomName;
+        document.getElementById('brideNameDisplay').textContent = EVENT_CONFIG.brideName;
+        document.querySelectorAll('.groom-text').forEach(el => el.textContent = EVENT_CONFIG.groomName);
+        document.querySelectorAll('.bride-text').forEach(el => el.textContent = EVENT_CONFIG.brideName);
+        document.getElementById('displayFullDateText').textContent = `${EVENT_CONFIG.displayDay}، ${EVENT_CONFIG.displayDate}`;
+        document.getElementById('cardDate').textContent = EVENT_CONFIG.displayDate;
+        document.getElementById('cardDay').textContent = EVENT_CONFIG.displayDay;
+        document.getElementById('cardTime').textContent = EVENT_CONFIG.displayTime;
+        document.getElementById('cardVenue').textContent = EVENT_CONFIG.venueName;
+        document.getElementById('cardAddress').textContent = EVENT_CONFIG.venueAddress;
+        document.getElementById('mapsLinkBtn').href = EVENT_CONFIG.googleMapsUrl;
+        document.getElementById('footerNames').textContent = `${EVENT_CONFIG.groomName} & ${EVENT_CONFIG.brideName}`;
+        document.title = `دعوة خطوبة | ${EVENT_CONFIG.groomName} & ${EVENT_CONFIG.brideName}`;
+
+        // تفعيل أيقونات Lucide
+        lucide.createIcons();
+
+        /*
+         * =====================================================
+         * 2. فتح الدعوة وتشغيل أغنية "أغلى من عمري" أو اللحن البديل (Fallback)
+         * =====================================================
+         */
+        let soundEnabled = false;
+        let usingFallbackSynth = false;
+        let chimeLoop = null;
+        let synth = null;
+        const bgMusic = document.getElementById('bgMusic');
+
+        // تشغيل اللحن البديل باستخدام Tone.js إذا لم يتوفر ملف aghla-men-omri.mp3
+        async function startFallbackChime() {
+            try {
+                usingFallbackSynth = true;
+                await Tone.start();
+                if (!synth) {
+                    synth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: "sine" },
+                        envelope: { attack: 0.8, decay: 0.5, sustain: 0.3, release: 2.5 }
+                    }).toDestination();
+                    synth.volume.value = -16; // صوت هادئ وناعم جداً
+                }
+
+                // تآلفات موسيقية رومانسية هادئة
+                const notes = ["C4", "E4", "G4", "B4", "A4", "F4", "D4", "G4"];
+                let index = 0;
+
+                if (chimeLoop) clearInterval(chimeLoop);
+                chimeLoop = setInterval(() => {
+                    if (!soundEnabled || !usingFallbackSynth) return;
+                    synth.triggerAttackRelease(notes[index], "2n");
+                    index = (index + 1) % notes.length;
+                }, 1800);
+
+                // عزف نغمة ترحيبية فورية عند الفتح
+                synth.triggerAttackRelease(["C4", "E4", "G4"], "2n");
+                soundEnabled = true;
+                updateSoundIcon();
+            } catch (e) {
+                console.log("Audio initialization skipped:", e);
+            }
+        }
+
+        // محاولة تشغيل أغنية "أغلى من عمري" أولاً، وإن لم توجد يتم التبديل للحن البديل
+        async function playEventMusic() {
+            try {
+                bgMusic.volume = 0.65;
+                await bgMusic.play();
+                usingFallbackSynth = false;
+                soundEnabled = true;
+                updateSoundIcon();
+            } catch (err) {
+                console.log("ملف aghla-men-omri.mp3 غير موجود أو تعذر تشغيله، جاري تشغيل اللحن البديل.");
+                await startFallbackChime();
+            }
+        }
+
+        function updateSoundIcon() {
+            const icon = document.getElementById('soundIcon');
+            const label = document.getElementById('soundLabel');
+            icon.setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+            if (label) {
+                label.textContent = soundEnabled ? 'كتم الصوت' : 'تشغيل الصوت';
+            }
+            lucide.createIcons();
+        }
+
+        document.getElementById('openInviteBtn').addEventListener('click', () => {
+            document.getElementById('envelopeOverlay').classList.add('opened');
+            const soundBtn = document.getElementById('soundToggleBtn');
+            soundBtn.classList.remove('hidden');
+            soundBtn.classList.add('inline-flex');
+
+            // إظهار الأقسام بحركة ناعمة
+            document.querySelectorAll('.fade-up').forEach((el, idx) => {
+                setTimeout(() => el.classList.add('visible'), 250 + idx * 180);
+            });
+
+            playEventMusic();
+        });
+
+        document.getElementById('soundToggleBtn').addEventListener('click', async () => {
+            soundEnabled = !soundEnabled;
+            if (!usingFallbackSynth) {
+                if (soundEnabled) {
+                    try { await bgMusic.play(); } catch (e) { startFallbackChime(); }
+                } else {
+                    bgMusic.pause();
+                }
+            }
+            updateSoundIcon();
+        });
+
+        /*
+         * =====================================================
+         * 3. العد التنازلي المباشر
+         * =====================================================
+         */
+        const targetTime = new Date(EVENT_CONFIG.eventDateISO).getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetTime - now;
+
+            if (distance <= 0) {
+                document.getElementById('countdownGrid').classList.add('opacity-50');
+                document.getElementById('eventStartedMsg').classList.remove('hidden');
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById('days').textContent = String(days).padStart(2, '0');
+            document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        /*
+         * =====================================================
+         * 4. زر إضافة الحدث إلى التقويم (.ics)
+         * =====================================================
+         */
+        document.getElementById('addToCalendarBtn').addEventListener('click', () => {
+            const startDate = new Date(EVENT_CONFIG.eventDateISO);
+            const endDate = new Date(startDate.getTime() + 4 * 60 * 60 * 1000); // مدة افتراضية 4 ساعات
+
+            const formatICSDate = (date) => {
+                return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+            };
+
+            const icsContent = [
+                'BEGIN:VCALENDAR',
+                'VERSION:2.0',
+                'PRODID:-//Engagement Invitation//AR',
+                'BEGIN:VEVENT',
+                `DTSTART:${formatICSDate(startDate)}`,
+                `DTEND:${formatICSDate(endDate)}`,
+                `SUMMARY:حفل خطوبة ${EVENT_CONFIG.groomName} و ${EVENT_CONFIG.brideName}`,
+                `DESCRIPTION:نتشرف بدعوتكم لحضور حفل الخطوبة في ${EVENT_CONFIG.venueName}`,
+                `LOCATION:${EVENT_CONFIG.venueName} - ${EVENT_CONFIG.venueAddress}`,
+                'END:VEVENT',
+                'END:VCALENDAR'
+            ].join('\r\n');
+
+            const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `engagement-${EVENT_CONFIG.groomName}-${EVENT_CONFIG.brideName}.ics`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        /*
+         * =====================================================
+         * 5. حفظ رسالة التهنئة (localStorage)
+         * =====================================================
+         */
+        const STORAGE_KEY = 'engagement_wishes_v1';
+
+        document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('guestName').value.trim();
+            const wish = document.getElementById('guestWish').value.trim();
+
+            if (!name) return;
+
+            try {
+                const stored = localStorage.getItem(STORAGE_KEY);
+                const wishes = stored ? JSON.parse(stored) : [];
+                wishes.unshift({ name, wish });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+            } catch (err) {
+                console.log("Could not save to localStorage", err);
+            }
+
+            e.target.reset();
+            const successMsg = document.getElementById('rsvpSuccessMsg');
+            successMsg.classList.remove('hidden');
+            setTimeout(() => successMsg.classList.add('hidden'), 5000);
+        });
+    </script>
+</body>
+</html>
